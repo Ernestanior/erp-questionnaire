@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ERP 需求配置問卷 - 智能對話式版本
 
-## Getting Started
+## 🎯 專案特色
 
-First, run the development server:
+這是一個**對話式 ERP 需求問卷系統**，讓客戶像聊天一樣輕鬆完成需求分析：
 
-```bash
+### ✨ 主要功能
+
+1. **對話式介面** - 像和顧問聊天，不是填表格
+2. **智能跳題** - 自動跳過不相關問題（例如：純買賣業跳過生產管理）
+3. **即時反饋** - AI 回應讓過程更有互動感
+4. **進度追蹤** - 清楚顯示完成進度和跳過的問題數
+5. **精美報告** - 完成後自動生成結構化需求文件
+6. **一鍵複製/下載** - 方便分享給 AI 或團隊
+
+### 🎮 互動元素
+
+- ✅ 打字動畫效果
+- ✅ 平滑過場動畫
+- ✅ 完成時的慶祝動畫
+- ✅ 進度條即時更新
+- ✅ 智能跳題提示
+
+## 🚀 快速開始
+
+### 1. 安裝依賴
+
+\`\`\`bash
+npm install
+\`\`\`
+
+### 2. 啟動開發伺服器
+
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. 開啟瀏覽器
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+訪問 [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 打包部署
 
-## Learn More
+### 建立生產版本
 
-To learn more about Next.js, take a look at the following resources:
+\`\`\`bash
+npm run build
+\`\`\`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 啟動生產伺服器
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+\`\`\`bash
+npm start
+\`\`\`
 
-## Deploy on Vercel
+### 部署到 Vercel（推薦）
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. 將專案推送到 GitHub
+2. 在 [Vercel](https://vercel.com) 匯入專案
+3. 一鍵部署完成！
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 專案結構
+
+\`\`\`
+erp-questionnaire-chat/
+├── app/
+│   ├── page.tsx          # 主頁面（問卷流程控制）
+│   ├── layout.tsx        # 全域佈局
+│   └── globals.css       # 全域樣式
+├── components/
+│   ├── ChatInterface.tsx # 聊天介面主組件
+│   ├── ChatMessage.tsx   # 訊息氣泡組件
+│   ├── QuestionInput.tsx # 問題輸入組件
+│   └── ResultsView.tsx   # 結果報告組件
+└── lib/
+    └── questions.ts      # 問題資料庫
+\`\`\`
+
+## 🎨 自訂問題
+
+編輯 \`lib/questions.ts\` 來修改或新增問題：
+
+\`\`\`typescript
+{
+  id: 'q1',
+  text: '您的問題？',
+  type: 'single', // 'single' | 'multi' | 'text'
+  options: ['選項1', '選項2'],
+  section: '區塊名稱',
+  sectionIcon: '🏢',
+  skipIf: (answers) => answers.q18 === '純買賣，不加工', // 條件跳題
+  aiResponse: 'AI 的回應訊息'
+}
+\`\`\`
+
+## 🔧 技術棧
+
+- **Next.js 15** - React 框架
+- **TypeScript** - 型別安全
+- **Tailwind CSS** - 樣式設計
+- **純前端** - 無需後端，可直接部署
+
+## 💡 使用場景
+
+1. **客戶需求收集** - 讓客戶自行填寫，節省溝通時間
+2. **售前諮詢** - 快速了解客戶需求，提供精準報價
+3. **專案啟動** - 作為專案需求文件的基礎
+4. **AI 輔助開發** - 將報告提供給 ChatGPT/Claude 生成系統設計
+
+## 📊 問卷統計
+
+- 總問題數：27 題
+- 智能跳題：最多可跳過 4 題（生產管理相關）
+- 平均完成時間：5-8 分鐘
+- 問題分類：5 大區塊
+
+## 🎯 下一步優化建議
+
+如果未來需要更多功能，可以考慮：
+
+1. **後端整合** - 儲存問卷結果到資料庫
+2. **AI 自動分析** - 串接 OpenAI/Claude API 自動生成設計文件
+3. **多語言支援** - 支援英文、簡體中文等
+4. **問卷範本** - 針對不同產業提供不同問卷
+5. **進度儲存** - 允許客戶分次完成問卷
+
+## 📝 授權
+
+MIT License - 可自由使用和修改
